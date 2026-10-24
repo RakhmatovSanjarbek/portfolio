@@ -1,0 +1,26 @@
+# Serverda: test-platforma bilan bir Docker tarmog'ida ishlaydi,
+# Cloudflare tunnel sanjarbekr.uz ni shu konteynerga (portfolio:80) yuboradi.
+#   Ishga tushirish / yangilash:  docker compose up -d --build
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    depends_on: [xabar]
+    networks: [platforma]
+
+  # Formadagi xabarlarni Telegram'ga yuboradi (sozlamalar .env faylida)
+  xabar:
+    build: ./xabar
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - xabar-data:/data
+    networks: [platforma]
+
+volumes:
+  xabar-data:
+
+networks:
+  platforma:
+    external: true
+    name: test-platforma_default
