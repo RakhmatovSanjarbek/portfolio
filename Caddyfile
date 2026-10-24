@@ -11,6 +11,10 @@
 		-Server
 	}
 
+	# www.sanjarbekr.uz -> sanjarbekr.uz (Google uchun bitta asosiy manzil)
+	@www host www.sanjarbekr.uz
+	redir @www https://sanjarbekr.uz{uri} 301
+
 	# Formadan kelgan xabar -> Telegram servisi
 	handle /api/* {
 		request_body {
