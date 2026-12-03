@@ -1,40 +1,52 @@
-# Sanjarbek Rahmatov — portfolio (sanjarbekr.uz)
+# Sanjarbek Rahmatov — Full-stack Developer
 
-Oddiy statik sayt: `index.html`, `styles.css`, `script.js` + formadagi xabarlarni Telegram'ga yuboradigan kichik servis (`xabar/`).
+Personal portfolio website: https://sanjarbekr.uz
 
-- **Barcha matnlar `data.js` faylida**, uch tilda (`uz` — yangi alifboda, `ru`, `en`).
-- Tun/kun rejimi va til tugmasi tepada; tanlov brauzerda eslab qolinadi. Til havolada ham bor: `?lang=ru`, `?lang=en`.
-- Loyiha rasmlari: `assets/p/` (muqova + galereya). Yangi rasm qo'shsangiz `data.js` dagi `rasmlar` ro'yxatiga yozing.
-- CV: `assets/cv/` (3 tilda PDF). Ma'lumot o'zgarsa qayta yasash: `python3 tools/build_cv.py` (Playwright kerak).
+The website presents my profile, selected projects, skills and downloadable CVs in Uzbek, Russian and English.
 
-## Birinchi marta serverga chiqarish
+## Features
+- Uzbek, Russian and English content.
+- Light and dark themes.
+- Responsive project cards with image galleries.
+- CV downloads in three languages.
+- Contact form connected to a Telegram notification service.
+- SEO metadata, sitemap, robots.txt and structured data.
+- Locally hosted fonts and optimized image assets.
 
-1. GitHub'da **private** `portfolio` repo oching va Mac'dan yuklang:
-   ```bash
-   cd ~/Desktop/portfolio
-   git init -b main && git add -A && git commit -m "Portfolio"
-   git remote add origin git@github.com:RakhmatovSanjarbek/portfolio.git
-   git push -u origin main
-   ```
-2. Telegram'da **@BotFather** → `/newbot` → token oling (masalan, `sanjarbekr_sayt_bot`).
-3. Serverda:
-   ```bash
-   cd /opt && git clone <repo manzili> portfolio && cd portfolio
-   cp .env.example .env && nano .env      # TG_BOT_TOKEN va LINK_CODE yozing
-   docker compose up -d --build
-   docker compose logs xabar | grep havola  # ulash havolasi chiqadi
-   ```
-   Havolani telefonda ochib **Start** bosing — «Tayyor!» xabari keladi.
-4. `cloudflared/config.yml` da `sanjarbekr.uz` ni `http://portfolio:80` ga yo'naltiring va tunnelni qayta ishga tushiring.
+## Tech Stack
+HTML5, CSS3, Vanilla JavaScript, Python standard library, Docker, Caddy and Cloudflare Tunnel.
 
-## Yangilash
+## Project Structure
+- index.html, styles.css, script.js — website interface
+- data.js — multilingual text and project data
+- assets/cv/ — CV PDFs
+- assets/fonts/ — local fonts
+- assets/p/ — project covers and galleries
+- xabar/ — Telegram contact-message service
+- tools/ — CV and Open Graph asset generation
+
+## Local Development
 ```bash
-git add -A && git commit -m "Portfolio yangilandi" && git push
-ssh root@65.21.144.218 "cd /opt/portfolio && git pull && docker compose up -d --build"
+python3 -m http.server 8080
+```
+Open http://localhost:8080 in your browser.
+
+The contact service is a separate component. Configure its environment variables as described in xabar/server.py before running it.
+
+## Updating Content
+- Website text and project data: data.js
+- Project images: assets/p/
+- CV generation: tools/build_cv.py
+- CV output: assets/cv/
+
+Rebuild CV PDFs:
+```bash
+python3 tools/build_cv.py
 ```
 
-## Google'da chiqishi uchun
-1. https://search.google.com/search-console → **Domain** → `sanjarbekr.uz` → bergan TXT yozuvni Cloudflare DNS'ga qo'shing → Verify.
-2. **Sitemaps** bo'limiga `https://sanjarbekr.uz/sitemap.xml` yozing.
-3. **URL Inspection** → `https://sanjarbekr.uz/` → «Request indexing».
-4. Instagram bio'ga `sanjarbekr.uz` havolasini qo'ying.
+## Deployment
+The repository includes Docker and Caddy configuration. Configure your own domain, TLS and environment variables before deployment. Never commit Telegram bot tokens or other secrets.
+
+## Links
+- Website: https://sanjarbekr.uz
+- GitHub: https://github.com/RakhmatovSanjarbek
